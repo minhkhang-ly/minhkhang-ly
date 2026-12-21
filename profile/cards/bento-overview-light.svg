@@ -50,10 +50,10 @@
     
     
     @keyframes card-sheenAnim {
-      0%, 8% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
-      14% { opacity: 0.30; }
-      28% { opacity: 0.28; }
-      35%, 100% { transform: translateX(1042px) skewX(-22deg); opacity: 0; }
+      0%, 4% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
+      12% { opacity: 0.72; }
+      34% { opacity: 0.62; }
+      44%, 100% { transform: translateX(1062px) skewX(-22deg); opacity: 0; }
     }
     .card-sheen {
       animation: card-sheenAnim 12s ease-in-out infinite;
@@ -137,7 +137,9 @@
       </linearGradient>
       <linearGradient id="cardSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+        <stop offset="32%" stop-color="#0D9488" stop-opacity="0.12"/>
+        <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.20"/>
+        <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.52"/>
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
       <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -158,6 +160,7 @@
         <stop offset="75%" stop-color="#0D9488" stop-opacity="0.92"/>
         <stop offset="100%" stop-color="#0D9488" stop-opacity="0"/>
       </linearGradient>
+      
       <linearGradient id="tileGlass" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/><stop offset="100%" stop-color="#EBF6F5" stop-opacity="0.86"/></linearGradient>
     </defs>
     
@@ -173,6 +176,7 @@
       <path d="M 8 4 L 774 4 L 774 72.6 Q 391.0 152.7, 8 72.6 Z" fill="url(#domeSheen)"/>
       <rect class="fx-overlay card-sheen" style="animation-delay:0.5s" x="-162" y="-26" width="110" height="346" fill="url(#cardSheenGrad)"/>
       <rect x="38.0" y="4.5" width="706.0" height="2.5" rx="1.25" fill="url(#topAccentGrad)"/>
+      
     </g>
     <rect x="9.5" y="5.5" width="763" height="283" rx="16.5" fill="none" stroke="url(#innerRimStroke)" stroke-width="1"/>
     <rect x="8.5" y="4.5" width="765" height="285" rx="18" fill="none" stroke="url(#rimStroke)" stroke-width="1"/>
@@ -335,7 +339,7 @@
       <rect x="30" y="196" width="172" height="78" rx="14" fill="url(#kpiHeroGlass)" stroke="#0D9488" stroke-opacity="0.65" stroke-width="1.1"/>
       <line x1="40" y1="197" x2="192" y2="197" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1" stroke-linecap="round"/>
       
-      <text class="sg" x="44" y="232" font-size="28" font-weight="700" fill="url(#kpiNumGrad)">65</text>
+      <text class="sg" x="44" y="232" font-size="28" font-weight="700" fill="url(#kpiNumGrad)">66</text>
       <text x="44" y="250" font-size="10.5" font-weight="700" fill="#486B6B">Contrib 1y</text>
       <rect x="44" y="260" width="144" height="3.5" rx="1.75" fill="#0D9488" opacity="0.18"/>
       <rect x="44" y="260" width="144" height="3.5" rx="1.75" fill="url(#kpiBarGrad)"/>
@@ -345,7 +349,7 @@
       <rect x="213" y="196" width="172" height="78" rx="14" fill="url(#kpiTileGlass)" stroke="#C6E0DE" stroke-width="1"/>
       <line x1="223" y1="197" x2="375" y2="197" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1" stroke-linecap="round"/>
       <circle cx="371" cy="211" r="2.8" fill="#0D9488" opacity="0.80"/>
-      <text class="sg" x="227" y="232" font-size="28" font-weight="700" fill="#0B2A2B">39</text>
+      <text class="sg" x="227" y="232" font-size="28" font-weight="700" fill="#0B2A2B">40</text>
       <text x="227" y="250" font-size="10.5" font-weight="700" fill="#486B6B">Commits</text>
       <rect x="227" y="260" width="144" height="3.5" rx="1.75" fill="#0D9488" opacity="0.18"/>
       <rect x="227" y="260" width="127" height="3.5" rx="1.75" fill="url(#kpiBarGrad)"/>
@@ -358,7 +362,7 @@
       <text class="sg" x="410" y="232" font-size="28" font-weight="700" fill="#0B2A2B">3</text>
       <text x="410" y="250" font-size="10.5" font-weight="700" fill="#486B6B">PRs</text>
       <rect x="410" y="260" width="144" height="3.5" rx="1.75" fill="#0D9488" opacity="0.18"/>
-      <rect x="410" y="260" width="48" height="3.5" rx="1.75" fill="url(#kpiBarGrad)"/>
+      <rect x="410" y="260" width="47" height="3.5" rx="1.75" fill="url(#kpiBarGrad)"/>
       
     
       <rect x="579" y="198" width="172" height="78" rx="14" fill="#064E4A" opacity="0.06"/>

@@ -50,23 +50,43 @@
     
     
     @keyframes card-sheenAnim {
-      0%, 8% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
-      14% { opacity: 0.30; }
-      28% { opacity: 0.28; }
-      35%, 100% { transform: translateX(720px) skewX(-22deg); opacity: 0; }
+      0%, 4% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
+      12% { opacity: 0.72; }
+      34% { opacity: 0.62; }
+      44%, 100% { transform: translateX(740px) skewX(-22deg); opacity: 0; }
     }
     .card-sheen {
-      animation: card-sheenAnim 13s ease-in-out infinite;
+      animation: card-sheenAnim 8.5s ease-in-out infinite;
+    }
+  
+    
+    @keyframes cardTopBeam {
+      0%, 6% { transform: translateX(0px); opacity: 0; }
+      14% { opacity: 0.95; }
+      38% { opacity: 0.88; }
+      48%, 100% { transform: translateX(680px); opacity: 0; }
+    }
+    .card-top-beam {
+      animation: cardTopBeam 8.5s ease-in-out infinite;
     }
   
     @keyframes donutOrbit {
-      0% { transform: rotate(0deg); opacity: 0.78; }
-      50% { opacity: 0.96; }
-      100% { transform: rotate(360deg); opacity: 0.78; }
+      0% { transform: rotate(0deg); opacity: 0.82; }
+      50% { opacity: 1; }
+      100% { transform: rotate(360deg); opacity: 0.82; }
+    }
+    @keyframes legendGlint {
+      0%, 10% { transform: translateX(0px) skewX(-20deg); opacity: 0; }
+      25% { opacity: 0.90; }
+      50% { opacity: 0.85; }
+      62%, 100% { transform: translateX(230px) skewX(-20deg); opacity: 0; }
     }
     .donut-orbit {
       transform-origin: 122px 176px;
-      animation: donutOrbit 10s linear infinite;
+      animation: donutOrbit 6.5s linear infinite;
+    }
+    .legend-glint {
+      animation: legendGlint 4.4s ease-in-out infinite;
     }
   
   </style>
@@ -89,7 +109,9 @@
       </linearGradient>
       <linearGradient id="cardSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+        <stop offset="35%" stop-color="#14B8A6" stop-opacity="0.18"/>
+        <stop offset="50%" stop-color="#5EEAD4" stop-opacity="0.30"/>
+        <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.34"/>
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
       <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -110,6 +132,12 @@
         <stop offset="75%" stop-color="#14B8A6" stop-opacity="0.92"/>
         <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
       </linearGradient>
+      <linearGradient id="topBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#14B8A6" stop-opacity="0"/>
+        <stop offset="40%" stop-color="#14B8A6" stop-opacity="0.92"/>
+        <stop offset="65%" stop-color="#CCFBF1" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+      </linearGradient>
       <linearGradient id="tileGlass" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#143538" stop-opacity="0.88"/><stop offset="100%" stop-color="#0A1D1F" stop-opacity="0.82"/></linearGradient>
     </defs>
     
@@ -126,6 +154,7 @@
       <path d="M 8 4 L 452 4 L 452 75.0 Q 230.0 157.9, 8 75.0 Z" fill="url(#domeSheen)"/>
       <rect class="fx-overlay card-sheen" style="animation-delay:3s" x="-162" y="-26" width="110" height="356" fill="url(#cardSheenGrad)"/>
       
+      <rect class="fx-overlay card-top-beam" style="animation-delay:3s" x="-172" y="4.5" width="180" height="2.4" rx="1.2" fill="url(#topBeamGrad)"/>
     </g>
     <rect x="9.5" y="5.5" width="441" height="293" rx="16.5" fill="none" stroke="url(#innerRimStroke)" stroke-width="1"/>
     <rect x="8.5" y="4.5" width="443" height="295" rx="18" fill="none" stroke="url(#rimStroke)" stroke-width="1"/>
@@ -139,6 +168,12 @@
         <stop offset="0%" stop-color="#0D2628"/>
         <stop offset="100%" stop-color="#061315"/>
       </radialGradient>
+      <linearGradient id="legendGlintGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="langBarClip0"><rect x="247" y="90" width="38" height="4" rx="2"/></clipPath><clipPath id="langBarClip1"><rect x="247" y="124" width="30" height="4" rx="2"/></clipPath><clipPath id="langBarClip2"><rect x="247" y="158" width="23" height="4" rx="2"/></clipPath><clipPath id="langBarClip3"><rect x="247" y="192" width="20" height="4" rx="2"/></clipPath><clipPath id="langBarClip4"><rect x="247" y="226" width="19" height="4" rx="2"/></clipPath><clipPath id="langBarClip5"><rect x="247" y="260" width="60" height="4" rx="2"/></clipPath>
     </defs>
     <text class="sg" x="28" y="38" font-size="16" font-weight="700" fill="#EAF7F6">LANGUAGES</text>
     <text x="432" y="37" text-anchor="end" font-size="11" font-weight="700" fill="#7FAFA9">SHARE %</text>
@@ -183,7 +218,7 @@
       <text class="sg" x="122" y="172" text-anchor="middle" font-size="24" font-weight="700" fill="#EAF7F6">20%</text>
       <text x="122" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7FAFA9">Rust</text>
     
-    <circle class="fx-overlay donut-orbit" cx="122" cy="176" r="84" fill="none" stroke="#5EEAD4" stroke-width="1.6" stroke-dasharray="48 480" stroke-linecap="round"/>
+    <circle class="fx-overlay donut-orbit" cx="122" cy="176" r="84" fill="none" stroke="#5EEAD4" stroke-width="2.4" stroke-dasharray="56 208 56 208" stroke-linecap="round"/>
     
         <circle cx="232" cy="80" r="8" fill="#5EEAD4" opacity="0.18"/>
         <circle cx="232" cy="80" r="4.8" fill="#5EEAD4"/>
@@ -191,6 +226,9 @@
         <text x="432" y="84" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">20.2%</text>
         <rect x="247" y="90" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="90" width="38" height="4" rx="2" fill="#5EEAD4"/>
+        <g clip-path="url(#langBarClip0)">
+          <rect class="fx-overlay legend-glint" style="animation-delay:0.00s" x="211" y="89" width="36" height="6" fill="url(#legendGlintGrad)"/>
+        </g>
       
         <circle cx="232" cy="114" r="8" fill="#2DD4BF" opacity="0.18"/>
         <circle cx="232" cy="114" r="4.8" fill="#2DD4BF"/>
@@ -198,6 +236,9 @@
         <text x="432" y="118" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">15.7%</text>
         <rect x="247" y="124" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="124" width="30" height="4" rx="2" fill="#2DD4BF"/>
+        <g clip-path="url(#langBarClip1)">
+          <rect class="fx-overlay legend-glint" style="animation-delay:0.28s" x="211" y="123" width="36" height="6" fill="url(#legendGlintGrad)"/>
+        </g>
       
         <circle cx="232" cy="148" r="8" fill="#14B8A6" opacity="0.18"/>
         <circle cx="232" cy="148" r="4.8" fill="#14B8A6"/>
@@ -205,6 +246,9 @@
         <text x="432" y="152" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">12.1%</text>
         <rect x="247" y="158" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="158" width="23" height="4" rx="2" fill="#14B8A6"/>
+        <g clip-path="url(#langBarClip2)">
+          <rect class="fx-overlay legend-glint" style="animation-delay:0.56s" x="211" y="157" width="36" height="6" fill="url(#legendGlintGrad)"/>
+        </g>
       
         <circle cx="232" cy="182" r="8" fill="#0D9488" opacity="0.18"/>
         <circle cx="232" cy="182" r="4.8" fill="#0D9488"/>
@@ -212,6 +256,9 @@
         <text x="432" y="186" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">10.5%</text>
         <rect x="247" y="192" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="192" width="20" height="4" rx="2" fill="#0D9488"/>
+        <g clip-path="url(#langBarClip3)">
+          <rect class="fx-overlay legend-glint" style="animation-delay:0.84s" x="211" y="191" width="36" height="6" fill="url(#legendGlintGrad)"/>
+        </g>
       
         <circle cx="232" cy="216" r="8" fill="#0F766E" opacity="0.18"/>
         <circle cx="232" cy="216" r="4.8" fill="#0F766E"/>
@@ -219,6 +266,9 @@
         <text x="432" y="220" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">10.2%</text>
         <rect x="247" y="226" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="226" width="19" height="4" rx="2" fill="#0F766E"/>
+        <g clip-path="url(#langBarClip4)">
+          <rect class="fx-overlay legend-glint" style="animation-delay:1.12s" x="211" y="225" width="36" height="6" fill="url(#legendGlintGrad)"/>
+        </g>
       
         <circle cx="232" cy="250" r="8" fill="#38BDF8" opacity="0.18"/>
         <circle cx="232" cy="250" r="4.8" fill="#38BDF8"/>
@@ -226,6 +276,9 @@
         <text x="432" y="254" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">31.3%</text>
         <rect x="247" y="260" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="260" width="60" height="4" rx="2" fill="#38BDF8"/>
+        <g clip-path="url(#langBarClip5)">
+          <rect class="fx-overlay legend-glint" style="animation-delay:1.40s" x="211" y="259" width="36" height="6" fill="url(#legendGlintGrad)"/>
+        </g>
       
   
 </svg>
