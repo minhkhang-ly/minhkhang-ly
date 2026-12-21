@@ -1,0 +1,210 @@
+{
+  "username": "minhkhang-ly",
+  "shortName": "LJRUI",
+  "displayName": "Lý Minh Khang",
+  "nodeId": "LJRUI-HOME",
+  "coords": "10.8°N 106.7°E",
+  "org": "Hutech/Code",
+  "headerStatus": "ONLINE // LJRUI.ID.VN · COMPUTER NETWORKS & E2EE LAN",
+  "role": "Computer Network & Developer building LAN tools and apps",
+  "location": "HCM, Viet Nam",
+  "avatar": {
+    "path": "profile/avatar.jpg",
+    "crop": {
+      "left": 260,
+      "top": 660,
+      "width": 720,
+      "height": 720
+    },
+    "backgroundThreshold": 0.14,
+    "backgroundTolerance": 0.18
+  },
+  "topologyClusters": [
+    {
+      "id": "systems",
+      "title": "Systems & LAN",
+      "items": ["Rust", "Tauri", "C#", ".NET"]
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile & Client",
+      "items": ["Dart", "Flutter", "Swift", "React"]
+    },
+    {
+      "id": "web",
+      "title": "Web & Script",
+      "items": ["TypeScript", "JS", "PHP", "Python", "Lua", "HTML5", "CSS3", "Git"]
+    }
+  ],
+  "journey": [
+    {
+      "date": "2026-12",
+      "msg": "Computer Networks & LAN tools",
+      "active": true
+    },
+    {
+      "date": "2026-12",
+      "msg": "Shipped ljrui-drop v1.8.0"
+    },
+    {
+      "date": "2022-09",
+      "msg": "Joined GitHub"
+    }
+  ],
+  "about": [
+    {
+      "date": "2026-12",
+      "msg": "studying Computer Networks & building LAN tools",
+      "head": true
+    },
+    {
+      "date": "2026-12",
+      "msg": "shipped ljrui-drop v1.8.0 (E2EE LAN transfer)"
+    },
+    {
+      "date": "2026-12",
+      "msg": "built Flutter trip tracker & iOS open.mp launcher"
+    },
+    {
+      "date": "2022-09",
+      "msg": "git init -- joined GitHub as @minhkhang-ly"
+    }
+  ],
+  "stack": [
+    "Rust",
+    "Tauri",
+    "TypeScript",
+    "React",
+    "Dart",
+    "Flutter",
+    "C#",
+    ".NET",
+    "PHP",
+    "Python",
+    "JavaScript",
+    "Lua",
+    "Swift",
+    "HTML5",
+    "CSS3",
+    "Git"
+  ],
+  "heroProject": {
+    "name": "LjruiDrop",
+    "repo": "ljrui-drop",
+    "version": "v1.8.0",
+    "iconPath": "profile/assets/ljruidrop-icon.png",
+    "description": "E2E encrypted LAN file, clipboard & Web Drop QR transfer tool.",
+    "tags": ["Rust", "Tauri v2", "X25519", "AES-256-GCM", "BLAKE3", "Web Drop QR"],
+    "protocolLeft": "Peer A",
+    "protocolRight": "Peer B",
+    "protocolLabel": "X25519 · AES-256-GCM",
+    "protocolSub": "4× TCP · 1 GiB rekey",
+    "url": "https://github.com/minhkhang-ly/ljrui-drop"
+  },
+  "secondaryProjects": [
+    {
+      "card": "proj-ltdd",
+      "name": "LTDD-quanlychuyendivataixe",
+      "displayTitle": "Driver Trip Tracker",
+      "description": "Mobile app for managing drivers, trips, and live routes.",
+      "language": "Dart",
+      "languageColor": "#00B4AB",
+      "tags": ["Flutter", "Dart", "Mobile"],
+      "url": "https://github.com/minhkhang-ly/LTDD-quanlychuyendivataixe"
+    },
+    {
+      "card": "proj-omp",
+      "name": "ljrui-omp-gta",
+      "displayTitle": "open.mp iOS Launcher",
+      "description": "iOS launcher connecting to open.mp / GTA servers over IPv4.",
+      "language": "Swift",
+      "languageColor": "#F05138",
+      "tags": ["Swift", "iOS", "Network"],
+      "url": "https://github.com/minhkhang-ly/ljrui-omp-gta"
+    },
+    {
+      "card": "proj-food",
+      "name": "LjruiFoodWeb",
+      "displayTitle": "LjruiFoodWeb",
+      "description": "Food ordering web demo built with ASP.NET Core MVC.",
+      "language": "C#",
+      "languageColor": "#9B6DFF",
+      "tags": ["C#", "ASP.NET", "MVC"],
+      "url": "https://github.com/minhkhang-ly/LjruiFoodWeb"
+    }
+  ],
+  "projects": [
+    {
+      "name": "ljrui-drop",
+      "description": "E2E encrypted LAN file, clipboard & Web Drop QR transfer tool.",
+      "language": "Rust",
+      "languageColor": "#DEA584",
+      "tags": ["Rust", "Tauri v2", "LAN"],
+      "url": "https://github.com/minhkhang-ly/ljrui-drop"
+    },
+    {
+      "name": "LTDD-quanlychuyendivataixe",
+      "description": "Mobile app for managing drivers, trips, and live routes.",
+      "language": "Dart",
+      "languageColor": "#00B4AB",
+      "tags": ["Flutter", "Dart", "Mobile"],
+      "url": "https://github.com/minhkhang-ly/LTDD-quanlychuyendivataixe"
+    },
+    {
+      "name": "ljrui-omp-gta",
+      "description": "iOS launcher connecting to open.mp / GTA servers over IPv4.",
+      "language": "Swift",
+      "languageColor": "#F05138",
+      "tags": ["Swift", "iOS", "Network"],
+      "url": "https://github.com/minhkhang-ly/ljrui-omp-gta"
+    },
+    {
+      "name": "LjruiFoodWeb",
+      "description": "Food ordering web demo built with ASP.NET Core MVC.",
+      "language": "C#",
+      "languageColor": "#9B6DFF",
+      "tags": ["C#", "ASP.NET", "MVC"],
+      "url": "https://github.com/minhkhang-ly/LjruiFoodWeb"
+    }
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "sub": "ljrui.id.vn",
+      "url": "https://ljrui.id.vn"
+    },
+    {
+      "label": "GitHub",
+      "sub": "@minhkhang-ly",
+      "url": "https://github.com/minhkhang-ly"
+    },
+    {
+      "label": "Biopage",
+      "sub": "biopage.vn/ljrui999",
+      "url": "https://biopage.vn/ljrui999"
+    },
+    {
+      "label": "Email",
+      "sub": "lyminhkhang45@gmail.com",
+      "url": "mailto:lyminhkhang45@gmail.com"
+    }
+  ],
+  "palette": {
+    "light": {
+      "card": "#EEF6F5",
+      "border": "#C6E0DE",
+      "text": "#0B2A2B",
+      "muted": "#486B6B",
+      "squares": ["#DCEDEB", "#9AD1CC", "#4CA8A3", "#0F766E", "#064E4A"],
+      "portraitShades": ["#DCEDEB", "#BCE2DF", "#8DCAC5", "#51ABA5", "#1F867F", "#0D5F5A", "#053B38"]
+    },
+    "dark": {
+      "card": "#081617",
+      "border": "#163A3B",
+      "text": "#EAF7F6",
+      "muted": "#7FAFA9",
+      "squares": ["#102829", "#0E4444", "#0F766E", "#14B8A6", "#5EEAD4"],
+      "portraitShades": ["#0D2223", "#0E3C3C", "#0F5B57", "#117C76", "#16A396", "#37CBB9", "#8AF5E6"]
+    }
+  }
+}
