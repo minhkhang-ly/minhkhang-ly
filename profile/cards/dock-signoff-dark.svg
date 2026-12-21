@@ -81,7 +81,9 @@
       </linearGradient>
       <linearGradient id="cardSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+        <stop offset="35%" stop-color="#14B8A6" stop-opacity="0.18"/>
+        <stop offset="50%" stop-color="#5EEAD4" stop-opacity="0.30"/>
+        <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.34"/>
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
       <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -102,6 +104,7 @@
         <stop offset="75%" stop-color="#14B8A6" stop-opacity="0.92"/>
         <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
       </linearGradient>
+      
       <linearGradient id="tileGlass" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#143538" stop-opacity="0.88"/><stop offset="100%" stop-color="#0A1D1F" stop-opacity="0.82"/></linearGradient>
     </defs>
     
@@ -118,6 +121,7 @@
       <path d="M 6 2 L 1274 2 L 1274 12.1 Q 640.0 23.8, 6 12.1 Z" fill="url(#domeSheen)"/>
       
       
+      
     </g>
     <rect x="7.5" y="3.5" width="1265" height="39" rx="12.5" fill="none" stroke="url(#innerRimStroke)" stroke-width="1"/>
     <rect x="6.5" y="2.5" width="1267" height="41" rx="14" fill="none" stroke="url(#rimStroke)" stroke-width="1"/>
@@ -125,12 +129,12 @@
     <defs>
       <linearGradient id="signoffBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#A7F3D0" stop-opacity="0.85"/>
+        <stop offset="50%" stop-color="#A7F3D0" stop-opacity="0.95"/>
         <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0"/>
       </linearGradient>
     </defs>
     <g clip-path="url(#cardClip)">
-      <rect class="fx-overlay signoff-beam" x="-140" y="2.5" width="160" height="2" rx="1" fill="url(#signoffBeamGrad)"/>
+      <rect class="fx-overlay signoff-beam" x="-140" y="2.5" width="180" height="2.4" rx="1.2" fill="url(#signoffBeamGrad)"/>
     </g>
     <text x="24" y="27" font-size="11" font-weight="700" fill="#EAF7F6">LJRUI // SELF-HOSTED PROFILE</text>
     <text x="640" y="27" text-anchor="middle" font-size="11" font-weight="400" fill="#7FAFA9">HCMC, VIET NAM</text>

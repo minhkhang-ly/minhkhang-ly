@@ -50,39 +50,58 @@
     
     
     @keyframes card-sheenAnim {
-      0%, 8% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
-      14% { opacity: 0.30; }
-      28% { opacity: 0.28; }
-      35%, 100% { transform: translateX(734px) skewX(-22deg); opacity: 0; }
+      0%, 4% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
+      12% { opacity: 0.72; }
+      34% { opacity: 0.62; }
+      44%, 100% { transform: translateX(754px) skewX(-22deg); opacity: 0; }
     }
     .card-sheen {
-      animation: card-sheenAnim 12s ease-in-out infinite;
+      animation: card-sheenAnim 8.5s ease-in-out infinite;
+    }
+  
+    
+    @keyframes cardTopBeam {
+      0%, 6% { transform: translateX(0px); opacity: 0; }
+      14% { opacity: 0.95; }
+      38% { opacity: 0.88; }
+      48%, 100% { transform: translateX(694px); opacity: 0; }
+    }
+    .card-top-beam {
+      animation: cardTopBeam 8.5s ease-in-out infinite;
     }
   
     @keyframes radarSpin {
-      0% { transform: rotate(0deg); opacity: 0.72; }
-      50% { opacity: 0.96; }
-      100% { transform: rotate(360deg); opacity: 0.72; }
+      0% { transform: rotate(0deg); opacity: 0.78; }
+      50% { opacity: 1; }
+      100% { transform: rotate(360deg); opacity: 0.78; }
     }
     @keyframes radarSpinRev {
-      0% { transform: rotate(360deg); opacity: 0.42; }
-      50% { opacity: 0.75; }
-      100% { transform: rotate(0deg); opacity: 0.42; }
+      0% { transform: rotate(360deg); opacity: 0.50; }
+      50% { opacity: 0.85; }
+      100% { transform: rotate(0deg); opacity: 0.50; }
     }
     @keyframes statusBlink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.4; }
     }
+    @keyframes statusRipple {
+      0% { transform: scale(1); opacity: 0.75; }
+      75%, 100% { transform: scale(3.2); opacity: 0; }
+    }
     .radar-ring {
       transform-origin: 237px 146px;
-      animation: radarSpin 18s linear infinite;
+      animation: radarSpin 11s linear infinite;
     }
     .radar-ring-outer {
       transform-origin: 237px 146px;
-      animation: radarSpinRev 26s linear infinite;
+      animation: radarSpinRev 16s linear infinite;
     }
     .online-dot {
       animation: statusBlink 2.8s ease-in-out infinite;
+    }
+    .status-ripple {
+      transform-origin: 390px 29px;
+      animation: statusRipple 2.4s ease-out infinite;
     }
   
   </style>
@@ -105,7 +124,9 @@
       </linearGradient>
       <linearGradient id="cardSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+        <stop offset="32%" stop-color="#0D9488" stop-opacity="0.12"/>
+        <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.20"/>
+        <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.52"/>
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
       <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -126,6 +147,12 @@
         <stop offset="75%" stop-color="#14B8A6" stop-opacity="0.92"/>
         <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
       </linearGradient>
+      <linearGradient id="topBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#14B8A6" stop-opacity="0"/>
+        <stop offset="40%" stop-color="#14B8A6" stop-opacity="0.92"/>
+        <stop offset="65%" stop-color="#06B6D4" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+      </linearGradient>
       <linearGradient id="tileGlass" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/><stop offset="100%" stop-color="#EBF6F5" stop-opacity="0.86"/></linearGradient>
     </defs>
     
@@ -141,6 +168,7 @@
       <path d="M 8 4 L 466 4 L 466 72.6 Q 237.0 152.7, 8 72.6 Z" fill="url(#domeSheen)"/>
       <rect class="fx-overlay card-sheen" style="animation-delay:1.5s" x="-162" y="-26" width="110" height="346" fill="url(#cardSheenGrad)"/>
       
+      <rect class="fx-overlay card-top-beam" style="animation-delay:1.5s" x="-172" y="4.5" width="180" height="2.4" rx="1.2" fill="url(#topBeamGrad)"/>
     </g>
     <rect x="9.5" y="5.5" width="455" height="283" rx="16.5" fill="none" stroke="url(#innerRimStroke)" stroke-width="1"/>
     <rect x="8.5" y="4.5" width="457" height="285" rx="18" fill="none" stroke="url(#rimStroke)" stroke-width="1"/>
@@ -160,13 +188,18 @@
     <rect x="374" y="18" width="76" height="22" rx="11" fill="url(#tileGlass)" stroke="#C6E0DE" stroke-opacity="1" stroke-width="1"/>
     <line x1="382.0" y1="19.0" x2="442.0" y2="19.0" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1" stroke-linecap="round"/>
   
+    <circle class="fx-overlay status-ripple" cx="390" cy="29" r="3.5" fill="none" stroke="#0F766E" stroke-width="1.4"/>
     <circle cx="390" cy="29" r="5" fill="#0F766E" opacity="0.22"/>
     <circle class="online-dot" cx="390" cy="29" r="3" fill="#0F766E"/>
     <text x="401" y="33" font-size="10.5" font-weight="700" fill="#0B2A2B">ONLINE</text>
 
     <circle cx="237" cy="146" r="103" fill="none" stroke="#C6E0DE" stroke-width="1" stroke-dasharray="3 6"/>
-    <circle class="fx-overlay radar-ring-outer" cx="237" cy="146" r="103" fill="none" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="26 44 10 44" stroke-linecap="round"/>
-    <circle class="fx-overlay radar-ring" cx="237" cy="146" r="93" fill="none" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="34 24 12 24" stroke-linecap="round"/>
+    <circle class="fx-overlay radar-ring-outer" cx="237" cy="146" r="103" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="26 44 10 44" stroke-linecap="round"/>
+    <g class="fx-overlay radar-ring">
+      <circle cx="237" cy="146" r="93" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-dasharray="34 24 12 24" stroke-linecap="round"/>
+      <circle cx="330" cy="146" r="3.2" fill="#0F766E"/>
+      <circle cx="144" cy="146" r="3.2" fill="#0F766E"/>
+    </g>
 
     <rect x="150" y="64" width="174" height="174" rx="32" fill="#064E4A" opacity="0.10"/>
     <rect x="151" y="60" width="172" height="172" rx="31" fill="url(#tileGlass)" stroke="#C6E0DE" stroke-width="1"/>

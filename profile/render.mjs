@@ -60,10 +60,10 @@ const PROJECT_LANG_COLORS = {
 };
 
 const DOCK_ACCENTS = {
-  Website: { from: '#0D9488', to: '#06B6D4' },
-  GitHub: { from: '#1E293B', to: '#0F766E' },
-  Biopage: { from: '#0284C7', to: '#2DD4BF' },
-  Email: { from: '#0F766E', to: '#34D399' },
+  Website: { from: '#0E7490', to: '#06B6D4', cardGlow: '#0D9488' },
+  GitHub:  { from: '#18181B', to: '#334155', cardGlow: '#0F766E' },
+  Discord: { from: '#4338CA', to: '#0284C7', cardGlow: '#0E7490' },
+  Email:   { from: '#0F766E', to: '#14B8A6', cardGlow: '#0D9488' },
 };
 
 function escapeXml(value) {
@@ -284,17 +284,32 @@ async function wrapSvg({ width, height, fonts, textContent, extraCss = '', body 
 `;
 }
 
-function sheenCss(width, duration = 12, className = 'card-sheen') {
-  const travel = width + 260;
+function sheenCss(width, duration = 8.5, className = 'card-sheen') {
+  const travel = width + 280;
   return `
     @keyframes ${className}Anim {
-      0%, 8% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
-      14% { opacity: 0.30; }
-      28% { opacity: 0.28; }
-      35%, 100% { transform: translateX(${travel}px) skewX(-22deg); opacity: 0; }
+      0%, 4% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
+      12% { opacity: 0.72; }
+      34% { opacity: 0.62; }
+      44%, 100% { transform: translateX(${travel}px) skewX(-22deg); opacity: 0; }
     }
     .${className} {
       animation: ${className}Anim ${duration}s ease-in-out infinite;
+    }
+  `;
+}
+
+function topBeamCss(width, duration = 8.5) {
+  const travel = width + 220;
+  return `
+    @keyframes cardTopBeam {
+      0%, 6% { transform: translateX(0px); opacity: 0; }
+      14% { opacity: 0.95; }
+      38% { opacity: 0.88; }
+      48%, 100% { transform: translateX(${travel}px); opacity: 0; }
+    }
+    .card-top-beam {
+      animation: cardTopBeam ${duration}s ease-in-out infinite;
     }
   `;
 }
@@ -314,6 +329,7 @@ function glassCard(width, height, theme, mode, options = {}) {
     accentColor = '#14B8A6',
     secondaryColor = '#06B6D4',
     topAccentBar = false,
+    topBeam = false,
     sheenDelay = null,
     sheenClass = 'card-sheen',
     pad = null,
@@ -369,6 +385,31 @@ function glassCard(width, height, theme, mode, options = {}) {
     ? `<rect x="${(cardX + radius + 12).toFixed(1)}" y="${(cardY + 0.5).toFixed(1)}" width="${Math.max(48, cardW - (radius + 12) * 2).toFixed(1)}" height="2.5" rx="1.25" fill="url(#topAccentGrad)"/>`
     : '';
 
+  const topBeamEl = topBeam
+    ? `<rect class="fx-overlay card-top-beam" style="animation-delay:${sheenDelay || '0s'}" x="${cardX - 180}" y="${(cardY + 0.5).toFixed(1)}" width="180" height="2.4" rx="1.2" fill="url(#topBeamGrad)"/>`
+    : '';
+
+  const topBeamDef = topBeam
+    ? `<linearGradient id="topBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${accentColor}" stop-opacity="0"/>
+        <stop offset="40%" stop-color="${accentColor}" stop-opacity="0.92"/>
+        <stop offset="65%" stop-color="${isDark ? '#CCFBF1' : secondaryColor}" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="${accentColor}" stop-opacity="0"/>
+      </linearGradient>`
+    : '';
+
+  const sheenStops = isDark
+    ? `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="35%" stop-color="#14B8A6" stop-opacity="0.18"/>
+        <stop offset="50%" stop-color="#5EEAD4" stop-opacity="0.30"/>
+        <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>`
+    : `<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="32%" stop-color="#0D9488" stop-opacity="0.12"/>
+        <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.20"/>
+        <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>`;
+
   return `
     <defs>
       <clipPath id="cardClip"><rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="${radius}"/></clipPath>
@@ -386,9 +427,7 @@ function glassCard(width, height, theme, mode, options = {}) {
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="${domeBotOp}"/>
       </linearGradient>
       <linearGradient id="cardSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="${isDark ? '0.26' : '0.82'}"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        ${sheenStops}
       </linearGradient>
       <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
         <circle cx="12" cy="12" r="0.85" fill="${dotColor}" opacity="${dotOpacity}"/>
@@ -408,6 +447,7 @@ function glassCard(width, height, theme, mode, options = {}) {
         <stop offset="75%" stop-color="${accentColor}" stop-opacity="0.92"/>
         <stop offset="100%" stop-color="${accentColor}" stop-opacity="0"/>
       </linearGradient>
+      ${topBeamDef}
       <linearGradient id="tileGlass" x1="0%" y1="0%" x2="0%" y2="100%">${tileStops}</linearGradient>
     </defs>
     ${shadowRects}
@@ -419,6 +459,7 @@ function glassCard(width, height, theme, mode, options = {}) {
       <path d="${domePath}" fill="url(#domeSheen)"/>
       ${sheenEl}
       ${accentBarEl}
+      ${topBeamEl}
     </g>
     <rect x="${cardX + 1.5}" y="${cardY + 1.5}" width="${cardW - 3}" height="${cardH - 3}" rx="${Math.max(4, radius - 1.5)}" fill="none" stroke="url(#innerRimStroke)" stroke-width="1"/>
     <rect x="${cardX + 0.5}" y="${cardY + 0.5}" width="${cardW - 1}" height="${cardH - 1}" rx="${radius}" fill="none" stroke="url(#rimStroke)" stroke-width="1"/>
@@ -460,36 +501,45 @@ async function renderBentoProfile(config, avatarUri, theme, mode, fonts) {
   const shadowColor = isDark ? '#000000' : '#064E4A';
 
   const extraCss = `
-    ${sheenCss(width, 12)}
+    ${sheenCss(width, 8.5)}
+    ${topBeamCss(width, 8.5)}
     @keyframes radarSpin {
-      0% { transform: rotate(0deg); opacity: 0.72; }
-      50% { opacity: 0.96; }
-      100% { transform: rotate(360deg); opacity: 0.72; }
+      0% { transform: rotate(0deg); opacity: 0.78; }
+      50% { opacity: 1; }
+      100% { transform: rotate(360deg); opacity: 0.78; }
     }
     @keyframes radarSpinRev {
-      0% { transform: rotate(360deg); opacity: 0.42; }
-      50% { opacity: 0.75; }
-      100% { transform: rotate(0deg); opacity: 0.42; }
+      0% { transform: rotate(360deg); opacity: 0.50; }
+      50% { opacity: 0.85; }
+      100% { transform: rotate(0deg); opacity: 0.50; }
     }
     @keyframes statusBlink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.4; }
     }
+    @keyframes statusRipple {
+      0% { transform: scale(1); opacity: 0.75; }
+      75%, 100% { transform: scale(3.2); opacity: 0; }
+    }
     .radar-ring {
       transform-origin: 237px 146px;
-      animation: radarSpin 18s linear infinite;
+      animation: radarSpin 11s linear infinite;
     }
     .radar-ring-outer {
       transform-origin: 237px 146px;
-      animation: radarSpinRev 26s linear infinite;
+      animation: radarSpinRev 16s linear infinite;
     }
     .online-dot {
       animation: statusBlink 2.8s ease-in-out infinite;
     }
+    .status-ripple {
+      transform-origin: 390px 29px;
+      animation: statusRipple 2.4s ease-out infinite;
+    }
   `;
 
   const body = `
-    ${glassCard(width, height, theme, mode, { glowCx: '50%', glowCy: '48%', sheenDelay: '1.5s' })}
+    ${glassCard(width, height, theme, mode, { glowCx: '50%', glowCy: '48%', topBeam: true, sheenDelay: '1.5s' })}
     <defs>
       <clipPath id="avatarSquircle"><rect x="155" y="64" width="164" height="164" rx="28"/></clipPath>
       <linearGradient id="avatarGlassHi" x1="0%" y1="0%" x2="80%" y2="80%">
@@ -501,13 +551,18 @@ async function renderBentoProfile(config, avatarUri, theme, mode, fonts) {
     <text x="24" y="34" font-size="11" font-weight="700" fill="${theme.muted}">${escapeXml(nodeLabel)}</text>
 
     ${glossChip(374, 18, 76, 22, 11, theme, mode)}
+    <circle class="fx-overlay status-ripple" cx="390" cy="29" r="3.5" fill="none" stroke="${accent}" stroke-width="1.4"/>
     <circle cx="390" cy="29" r="5" fill="${accent}" opacity="0.22"/>
     <circle class="online-dot" cx="390" cy="29" r="3" fill="${accent}"/>
     <text x="401" y="33" font-size="10.5" font-weight="700" fill="${theme.text}">${statusLabel}</text>
 
     <circle cx="237" cy="146" r="103" fill="none" stroke="${theme.border}" stroke-width="1" stroke-dasharray="3 6"/>
-    <circle class="fx-overlay radar-ring-outer" cx="237" cy="146" r="103" fill="none" stroke="${accent}" stroke-width="1.2" stroke-dasharray="26 44 10 44" stroke-linecap="round"/>
-    <circle class="fx-overlay radar-ring" cx="237" cy="146" r="93" fill="none" stroke="${accent}" stroke-width="1.5" stroke-dasharray="34 24 12 24" stroke-linecap="round"/>
+    <circle class="fx-overlay radar-ring-outer" cx="237" cy="146" r="103" fill="none" stroke="${accent}" stroke-width="1.6" stroke-dasharray="26 44 10 44" stroke-linecap="round"/>
+    <g class="fx-overlay radar-ring">
+      <circle cx="237" cy="146" r="93" fill="none" stroke="${accent}" stroke-width="2.0" stroke-dasharray="34 24 12 24" stroke-linecap="round"/>
+      <circle cx="330" cy="146" r="3.2" fill="${accent}"/>
+      <circle cx="144" cy="146" r="3.2" fill="${accent}"/>
+    </g>
 
     <rect x="150" y="64" width="174" height="174" rx="32" fill="${shadowColor}" opacity="${isDark ? '0.45' : '0.10'}"/>
     <rect x="151" y="60" width="172" height="172" rx="31" fill="url(#tileGlass)" stroke="${theme.border}" stroke-width="1"/>
@@ -966,34 +1021,44 @@ async function renderTopology(config, theme, mode, fonts) {
       (r) => `
       <path d="${r.d}" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" opacity="0.16"/>
       <path d="${r.d}" fill="none" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>
-      <path class="fx-overlay pkt-pulse" style="animation-delay:${r.delay}" d="${r.d}" fill="none" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="fx-overlay pkt-pulse" style="animation-delay:${r.delay}" d="${r.d}" fill="none" stroke="${accent}" stroke-width="5.6" stroke-opacity="0.34" stroke-linecap="round"/>
+      <path class="fx-overlay pkt-pulse" style="animation-delay:${r.delay}" d="${r.d}" fill="none" stroke="${isDark ? '#FFFFFF' : '#E6FFFA'}" stroke-width="2.1" stroke-linecap="round"/>
     `,
     )
     .join('');
 
   const extraCss = `
-    ${sheenCss(width, 14)}
+    ${sheenCss(width, 9)}
+    ${topBeamCss(width, 9)}
     @keyframes pktPulse {
       0% { stroke-dashoffset: 240; opacity: 0; }
       18%, 78% { opacity: 0.96; }
       100% { stroke-dashoffset: -240; opacity: 0; }
     }
     @keyframes coreRingPulse {
-      0%, 100% { transform: scale(1); opacity: 0.45; }
-      50% { transform: scale(1.07); opacity: 0.16; }
+      0%, 100% { transform: scale(1); opacity: 0.52; }
+      50% { transform: scale(1.08); opacity: 0.18; }
+    }
+    @keyframes coreRipple {
+      0% { transform: scale(1); opacity: 0.58; }
+      80%, 100% { transform: scale(1.48); opacity: 0; }
     }
     .pkt-pulse {
-      stroke-dasharray: 28 212;
-      animation: pktPulse 3.4s linear infinite;
+      stroke-dasharray: 42 198;
+      animation: pktPulse 2.6s linear infinite;
     }
     .core-pulse-outer {
       transform-origin: 640px 195px;
       animation: coreRingPulse 4.2s ease-in-out infinite;
     }
+    .core-ripple {
+      transform-origin: 640px 195px;
+      animation: coreRipple 3.6s ease-out infinite;
+    }
   `;
 
   const body = `
-    ${glassCard(width, height, theme, mode, { glowCx: '50%', glowCy: '50%', sheenDelay: '2.5s' })}
+    ${glassCard(width, height, theme, mode, { glowCx: '50%', glowCy: '50%', topBeam: true, sheenDelay: '2.5s' })}
     <defs>
       <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="${accent}" stop-opacity="${isDark ? '0.28' : '0.18'}"/>
@@ -1012,6 +1077,8 @@ async function renderTopology(config, theme, mode, fonts) {
     ${routesSvg}
 
     <circle cx="640" cy="195" r="96" fill="url(#coreHalo)"/>
+    <circle class="fx-overlay core-ripple" cx="640" cy="195" r="74" fill="none" stroke="${accent}" stroke-width="1.6"/>
+    <circle class="fx-overlay core-ripple" style="animation-delay:1.8s" cx="640" cy="195" r="74" fill="none" stroke="${accent}" stroke-width="1.4"/>
     <circle class="fx-overlay core-pulse-outer" cx="640" cy="195" r="98" fill="none" stroke="${accent}" stroke-width="1.2" stroke-dasharray="6 6"/>
     <circle cx="640" cy="195" r="82" fill="none" stroke="${theme.border}" stroke-width="1.2"/>
     <circle cx="640" cy="198" r="74" fill="${isDark ? '#000000' : '#064E4A'}" opacity="${isDark ? '0.45' : '0.09'}"/>
@@ -1148,6 +1215,7 @@ async function renderWaveActivity(data, theme, mode, fonts) {
   ];
 
   let footerSvg = '';
+  let waveBarClipsSvg = '';
   const fW = 236;
   const fGap = 11;
   let textSample = `ACTIVITY TELEMETRY 53 WEEKS Sample data ${peakLabel} `;
@@ -1158,6 +1226,7 @@ async function renderWaveActivity(data, theme, mode, fonts) {
     const barFillW = Math.round(barTrackW * f.ratio);
     const chipFill = f.highlight ? 'url(#streakHighlightGrad)' : 'url(#tileGlass)';
     const chipStroke = f.highlight ? accent : theme.border;
+    waveBarClipsSvg += `<clipPath id="waveBarClip${idx}"><rect x="${fx + 14}" y="274" width="${barFillW}" height="4" rx="2"/></clipPath>`;
     footerSvg += `
       ${glossChip(fx, 218, fW, 68, 14, theme, mode, { fill: chipFill, stroke: chipStroke })}
       ${f.highlight ? `<circle cx="${fx + 18}" cy="234" r="3" fill="${accent}"/>` : ''}
@@ -1166,15 +1235,19 @@ async function renderWaveActivity(data, theme, mode, fonts) {
       <text x="${fx + 15}" y="264" font-size="10.5" font-weight="400" fill="${theme.muted}">${escapeXml(f.sub)}</text>
       <rect x="${fx + 14}" y="274" width="${barTrackW}" height="4" rx="2" fill="${theme.border}" opacity="0.45"/>
       <rect x="${fx + 14}" y="274" width="${barFillW}" height="4" rx="2" fill="url(#waveChipBarGrad)"/>
+      <g clip-path="url(#waveBarClip${idx})">
+        <rect class="fx-overlay wave-bar-glint" style="animation-delay:${(idx * 0.45).toFixed(2)}s" x="${fx - 26}" y="273" width="38" height="6" fill="url(#waveBarGlintGrad)"/>
+      </g>
     `;
   });
 
   const extraCss = `
-    ${sheenCss(width, 13)}
+    ${sheenCss(width, 8.5)}
+    ${topBeamCss(width, 8.5)}
     @keyframes waveRunner {
       0% { stroke-dashoffset: 1120; opacity: 0; }
-      10% { opacity: 0.95; }
-      85% { opacity: 0.95; }
+      10% { opacity: 0.96; }
+      85% { opacity: 0.96; }
       100% { stroke-dashoffset: -160; opacity: 0; }
     }
     @keyframes peakRipple {
@@ -1182,18 +1255,27 @@ async function renderWaveActivity(data, theme, mode, fonts) {
       75% { transform: scale(3.8); opacity: 0; }
       100% { transform: scale(3.8); opacity: 0; }
     }
+    @keyframes waveBarGlint {
+      0%, 10% { transform: translateX(0px) skewX(-20deg); opacity: 0; }
+      25% { opacity: 0.92; }
+      50% { opacity: 0.85; }
+      62%, 100% { transform: translateX(280px) skewX(-20deg); opacity: 0; }
+    }
     .wave-runner {
-      stroke-dasharray: 95 1100;
-      animation: waveRunner 5.5s linear infinite;
+      stroke-dasharray: 110 1100;
+      animation: waveRunner 3.8s linear infinite;
     }
     .peak-ripple {
       transform-origin: ${peakPt.x.toFixed(1)}px ${peakPt.y.toFixed(1)}px;
       animation: peakRipple 2.8s ease-out infinite;
     }
+    .wave-bar-glint {
+      animation: waveBarGlint 4.2s ease-in-out infinite;
+    }
   `;
 
   const body = `
-    ${glassCard(width, height, theme, mode, { glowCx: '25%', glowCy: '20%', sheenDelay: '1.2s' })}
+    ${glassCard(width, height, theme, mode, { glowCx: '25%', glowCy: '20%', topBeam: true, sheenDelay: '1.2s' })}
     <defs>
       <linearGradient id="waveAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="${accent}" stop-opacity="0.34"/>
@@ -1212,10 +1294,16 @@ async function renderWaveActivity(data, theme, mode, fonts) {
         <stop offset="0%" stop-color="${theme.squares[2]}"/>
         <stop offset="100%" stop-color="${accent}"/>
       </linearGradient>
+      <linearGradient id="waveBarGlintGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
       <linearGradient id="streakHighlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="${isDark ? '#134042' : '#FFFFFF'}" stop-opacity="0.96"/>
         <stop offset="100%" stop-color="${isDark ? '#0B2426' : '#DDF3F0'}" stop-opacity="0.92"/>
       </linearGradient>
+      ${waveBarClipsSvg}
     </defs>
 
     <text class="sg" x="32" y="38" font-size="16" font-weight="700" fill="${theme.text}">ACTIVITY TELEMETRY</text>
@@ -1228,11 +1316,13 @@ async function renderWaveActivity(data, theme, mode, fonts) {
     <path d="${areaPath}" fill="url(#waveAreaGrad)"/>
     <path d="${linePath}" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>
     <path d="${linePath}" fill="none" stroke="url(#waveStrokeGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path class="fx-overlay wave-runner" d="${linePath}" fill="none" stroke="${isDark ? '#E6FFFA' : '#FFFFFF'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="fx-overlay wave-runner" d="${linePath}" fill="none" stroke="#06B6D4" stroke-width="6.5" stroke-opacity="0.46" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="fx-overlay wave-runner" d="${linePath}" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 
     ${maxBucket > 0 ? `
       <line x1="${peakPt.x.toFixed(1)}" y1="${(peakPillY + 20).toFixed(1)}" x2="${peakPt.x.toFixed(1)}" y2="${peakPt.y.toFixed(1)}" stroke="${accent}" stroke-width="1.1" stroke-dasharray="3 4" opacity="0.65"/>
       <circle class="fx-overlay peak-ripple" cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="4.5" fill="none" stroke="${accent}" stroke-width="1.6"/>
+      <circle class="fx-overlay peak-ripple" style="animation-delay:1.4s" cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="4.5" fill="none" stroke="${accent}" stroke-width="1.4"/>
       <circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="8" fill="${accent}" opacity="0.24"/>
       <circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="4" fill="${accent}" stroke="${theme.card}" stroke-width="1.5"/>
       ${glossChip(Number(peakPillX.toFixed(1)), Number(peakPillY.toFixed(1)), Number(peakPillW.toFixed(0)), 20, 7, theme, mode, { stroke: accent })}
@@ -1282,6 +1372,7 @@ async function renderLanguagesDonut(data, theme, mode, fonts) {
   let textSample = 'LANGUAGES Sample data No data ';
   let arcsSvg = '';
   let legendSvg = '';
+  let langBarClipsSvg = '';
 
   if (slices.length === 0) {
     arcsSvg = `
@@ -1304,15 +1395,19 @@ async function renderLanguagesDonut(data, theme, mode, fonts) {
 
       const ly = 84 + idx * 34;
       const pctText = `${slice.pct.toFixed(1)}%`;
-      const barW = Math.max(6, Math.round((slice.pct / 100) * 190));
+      const barW = Math.min(185, Math.max(6, Math.round((slice.pct / 100) * 190)));
       textSample += `${slice.name} ${pctText} `;
+      langBarClipsSvg += `<clipPath id="langBarClip${idx}"><rect x="247" y="${ly + 6}" width="${barW}" height="4" rx="2"/></clipPath>`;
       legendSvg += `
         <circle cx="232" cy="${ly - 4}" r="8" fill="${color}" opacity="0.18"/>
         <circle cx="232" cy="${ly - 4}" r="4.8" fill="${color}"/>
         <text x="247" y="${ly}" font-size="12.5" font-weight="700" fill="${theme.text}">${escapeXml(slice.name)}</text>
         <text x="432" y="${ly}" text-anchor="end" font-size="11.5" font-weight="700" fill="${theme.muted}">${escapeXml(pctText)}</text>
         <rect x="247" y="${ly + 6}" width="185" height="4" rx="2" fill="${theme.border}" opacity="0.38"/>
-        <rect x="247" y="${ly + 6}" width="${Math.min(185, barW)}" height="4" rx="2" fill="${color}"/>
+        <rect x="247" y="${ly + 6}" width="${barW}" height="4" rx="2" fill="${color}"/>
+        <g clip-path="url(#langBarClip${idx})">
+          <rect class="fx-overlay legend-glint" style="animation-delay:${(idx * 0.28).toFixed(2)}s" x="211" y="${ly + 5}" width="36" height="6" fill="url(#legendGlintGrad)"/>
+        </g>
       `;
     });
 
@@ -1330,20 +1425,30 @@ async function renderLanguagesDonut(data, theme, mode, fonts) {
   }
 
   const extraCss = `
-    ${sheenCss(width, 13)}
+    ${sheenCss(width, 8.5)}
+    ${topBeamCss(width, 8.5)}
     @keyframes donutOrbit {
-      0% { transform: rotate(0deg); opacity: 0.78; }
-      50% { opacity: 0.96; }
-      100% { transform: rotate(360deg); opacity: 0.78; }
+      0% { transform: rotate(0deg); opacity: 0.82; }
+      50% { opacity: 1; }
+      100% { transform: rotate(360deg); opacity: 0.82; }
+    }
+    @keyframes legendGlint {
+      0%, 10% { transform: translateX(0px) skewX(-20deg); opacity: 0; }
+      25% { opacity: 0.90; }
+      50% { opacity: 0.85; }
+      62%, 100% { transform: translateX(230px) skewX(-20deg); opacity: 0; }
     }
     .donut-orbit {
       transform-origin: ${cx}px ${cy}px;
-      animation: donutOrbit 10s linear infinite;
+      animation: donutOrbit 6.5s linear infinite;
+    }
+    .legend-glint {
+      animation: legendGlint 4.4s ease-in-out infinite;
     }
   `;
 
   const body = `
-    ${glassCard(width, height, theme, mode, { glowCx: '25%', glowCy: '65%', sheenDelay: '3s' })}
+    ${glassCard(width, height, theme, mode, { glowCx: '25%', glowCy: '65%', topBeam: true, sheenDelay: '3s' })}
     <defs>
       <linearGradient id="donutGlassArc" x1="0%" y1="0%" x2="80%" y2="80%">
         <stop offset="0%" stop-color="#FFFFFF" stop-opacity="${isDark ? '0.24' : '0.46'}"/>
@@ -1353,6 +1458,12 @@ async function renderLanguagesDonut(data, theme, mode, fonts) {
         <stop offset="0%" stop-color="${isDark ? '#0D2628' : '#FFFFFF'}"/>
         <stop offset="100%" stop-color="${isDark ? '#061315' : '#EBF6F5'}"/>
       </radialGradient>
+      <linearGradient id="legendGlintGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      ${langBarClipsSvg}
     </defs>
     <text class="sg" x="28" y="38" font-size="16" font-weight="700" fill="${theme.text}">LANGUAGES</text>
     ${data.isSample ? sampleBadge(334, 21, theme) : `<text x="432" y="37" text-anchor="end" font-size="11" font-weight="700" fill="${theme.muted}">SHARE %</text>`}
@@ -1360,7 +1471,7 @@ async function renderLanguagesDonut(data, theme, mode, fonts) {
     <circle cx="${cx}" cy="${cy}" r="84" fill="${accent}" opacity="0.10"/>
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${theme.squares[0]}" stroke-width="20" opacity="0.45"/>
     ${arcsSvg}
-    <circle class="fx-overlay donut-orbit" cx="${cx}" cy="${cy}" r="84" fill="none" stroke="${accent}" stroke-width="1.6" stroke-dasharray="48 480" stroke-linecap="round"/>
+    <circle class="fx-overlay donut-orbit" cx="${cx}" cy="${cy}" r="84" fill="none" stroke="${accent}" stroke-width="2.4" stroke-dasharray="56 208 56 208" stroke-linecap="round"/>
     ${legendSvg}
   `;
 
@@ -1393,7 +1504,8 @@ async function renderHeroLjruiDrop(config, heroIconUri, theme, mode, fonts) {
   }
 
   const extraCss = `
-    ${sheenCss(width, 12)}
+    ${sheenCss(width, 8.5)}
+    ${topBeamCss(width, 8.5)}
     @keyframes peerFlowRight {
       0% { stroke-dashoffset: 220; opacity: 0; }
       18%, 82% { opacity: 1; }
@@ -1405,18 +1517,23 @@ async function renderHeroLjruiDrop(config, heroIconUri, theme, mode, fonts) {
       100% { stroke-dashoffset: 220; opacity: 0; }
     }
     @keyframes heroWordSweep {
-      0%, 16% { transform: translateX(-160px) skewX(-20deg); opacity: 0; }
-      24% { opacity: 0.90; }
-      40% { opacity: 0.90; }
-      48%, 100% { transform: translateX(340px) skewX(-20deg); opacity: 0; }
+      0%, 10% { transform: translateX(-160px) skewX(-20deg); opacity: 0; }
+      22% { opacity: 0.94; }
+      44% { opacity: 0.94; }
+      56%, 100% { transform: translateX(340px) skewX(-20deg); opacity: 0; }
+    }
+    @keyframes lockHaloPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.45; }
+      50% { transform: scale(1.12); opacity: 0.95; }
     }
     @keyframes ledPulse {
       0%, 100% { opacity: 0.25; }
       40% { opacity: 1; }
     }
-    .peer-fwd { stroke-dasharray: 28 192; animation: peerFlowRight 2.6s linear infinite; }
-    .peer-rev { stroke-dasharray: 28 192; animation: peerFlowLeft 2.6s linear infinite; animation-delay: 1.3s; }
-    .hero-word-sweep { animation: heroWordSweep 8.5s ease-in-out infinite; }
+    .peer-fwd { stroke-dasharray: 34 186; animation: peerFlowRight 2.0s linear infinite; }
+    .peer-rev { stroke-dasharray: 34 186; animation: peerFlowLeft 2.0s linear infinite; animation-delay: 1.0s; }
+    .hero-word-sweep { animation: heroWordSweep 4.8s ease-in-out infinite; }
+    .lock-halo-pulse { transform-origin: 1052px 127px; animation: lockHaloPulse 2.8s ease-in-out infinite; }
     .led-dot { animation: ledPulse 1.6s ease-in-out infinite; }
   `;
 
@@ -1424,7 +1541,7 @@ async function renderHeroLjruiDrop(config, heroIconUri, theme, mode, fonts) {
   const fiberBot = 'M 946 138 C 995 153, 1109 153, 1158 138';
 
   const body = `
-    ${glassCard(width, height, theme, mode, { glowCx: '14%', glowCy: '50%', accentColor: '#0EA5E9', topAccentBar: true, sheenDelay: '0.8s' })}
+    ${glassCard(width, height, theme, mode, { glowCx: '14%', glowCy: '50%', accentColor: '#0EA5E9', topAccentBar: true, topBeam: true, sheenDelay: '0.8s' })}
     <defs>
       <radialGradient id="iconGlow" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#0EA5E9" stop-opacity="${isDark ? '0.46' : '0.32'}"/>
@@ -1449,9 +1566,11 @@ async function renderHeroLjruiDrop(config, heroIconUri, theme, mode, fonts) {
         <text class="sg" x="234" y="102" font-size="38" font-weight="700">${escapeXml(hero.name)}</text>
       </clipPath>
       <linearGradient id="heroSweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="${sweepColor}" stop-opacity="0"/>
-        <stop offset="50%" stop-color="${sweepColor}" stop-opacity="0.88"/>
-        <stop offset="100%" stop-color="${sweepColor}" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0"/>
+        <stop offset="25%" stop-color="#0EA5E9" stop-opacity="0.55"/>
+        <stop offset="50%" stop-color="${sweepColor}" stop-opacity="0.92"/>
+        <stop offset="75%" stop-color="#0EA5E9" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
       </linearGradient>
       <radialGradient id="lockHalo" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="${accent}" stop-opacity="${isDark ? '0.28' : '0.20'}"/>
@@ -1488,13 +1607,16 @@ async function renderHeroLjruiDrop(config, heroIconUri, theme, mode, fonts) {
     <text x="876" y="58" font-size="10.5" font-weight="700" fill="${accent}">E2EE LAN TUNNEL</text>
     <text x="1228" y="58" text-anchor="end" font-size="10.5" font-weight="400" fill="${theme.muted}">ZERO-CLOUD</text>
 
-    <ellipse cx="1052" cy="127" rx="94" ry="30" fill="url(#lockHalo)"/>
+    <ellipse cx="1052" cy="127" rx="84" ry="24" fill="url(#lockHalo)" opacity="0.55"/>
+    <ellipse class="fx-overlay lock-halo-pulse" cx="1052" cy="127" rx="94" ry="30" fill="url(#lockHalo)"/>
     <path d="${fiberTop}" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" opacity="0.16"/>
     <path d="${fiberBot}" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" opacity="0.16"/>
     <path d="${fiberTop}" fill="none" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>
     <path d="${fiberBot}" fill="none" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>
-    <path class="fx-overlay peer-fwd" d="${fiberTop}" fill="none" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
-    <path class="fx-overlay peer-rev" d="${fiberBot}" fill="none" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
+    <path class="fx-overlay peer-fwd" d="${fiberTop}" fill="none" stroke="${accent}" stroke-width="6.2" stroke-opacity="0.34" stroke-linecap="round"/>
+    <path class="fx-overlay peer-fwd" d="${fiberTop}" fill="none" stroke="${isDark ? '#FFFFFF' : '#E6FFFA'}" stroke-width="2.3" stroke-linecap="round"/>
+    <path class="fx-overlay peer-rev" d="${fiberBot}" fill="none" stroke="${accent}" stroke-width="6.2" stroke-opacity="0.34" stroke-linecap="round"/>
+    <path class="fx-overlay peer-rev" d="${fiberBot}" fill="none" stroke="${isDark ? '#FFFFFF' : '#E6FFFA'}" stroke-width="2.3" stroke-linecap="round"/>
 
     ${glossChip(874, 96, 76, 62, 12, theme, mode, { stroke: accent })}
     <circle class="led-dot" cx="942" cy="106" r="2.8" fill="${accent}"/>
@@ -1546,7 +1668,8 @@ function projectBadge(cardName, accent, theme, mode) {
     const routeD = 'M 343 60 C 352 44, 366 56, 377 35';
     inner = `
       <path d="${routeD}" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
-      <path class="fx-overlay route-trace" d="${routeD}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+      <path class="fx-overlay route-trace" d="${routeD}" fill="none" stroke="${accent}" stroke-width="4.5" stroke-opacity="0.42" stroke-linecap="round"/>
+      <path class="fx-overlay route-trace" d="${routeD}" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
       <circle cx="343" cy="60" r="3" fill="${accent}"/>
       <circle class="fx-overlay gps-ripple" cx="377" cy="35" r="3.5" fill="none" stroke="${accent}" stroke-width="1.5"/>
       <circle cx="377" cy="35" r="3.5" fill="${accent}" stroke="#FFFFFF" stroke-width="1"/>
@@ -1572,7 +1695,10 @@ function projectBadge(cardName, accent, theme, mode) {
       <line x1="362" y1="48" x2="373" y2="48" stroke="${accent}" stroke-width="1.8" stroke-linecap="round"/>
       <line x1="362" y1="54" x2="370" y2="54" stroke="${theme.muted}" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
       <g clip-path="url(#webBadgeClip)">
-        <rect class="fx-overlay web-shimmer" x="331" y="33" width="12" height="30" fill="#FFFFFF" opacity="0.65"/>
+        <g class="fx-overlay web-shimmer">
+          <rect x="328" y="33" width="18" height="30" fill="${accent}" opacity="0.32"/>
+          <rect x="333" y="33" width="7" height="30" fill="#FFFFFF" opacity="0.82"/>
+        </g>
       </g>
     `;
   }
@@ -1665,12 +1791,21 @@ async function renderSecondaryProject(proj, theme, mode, fonts) {
   }
 
   const extraCss = `
-    ${sheenCss(width, 12)}
+    ${sheenCss(width, 8.5)}
+    ${topBeamCss(width, 8.5)}
+    @keyframes projLangRipple {
+      0% { transform: scale(1); opacity: 0.72; }
+      75%, 100% { transform: scale(2.8); opacity: 0; }
+    }
+    .proj-lang-ripple {
+      transform-origin: 31px 180px;
+      animation: projLangRipple 2.8s ease-out infinite;
+    }
     ${cardAnimCss}
   `;
 
   const body = `
-    ${glassCard(width, height, theme, mode, { glowCx: '90%', glowCy: '15%', accentColor: langColor, topAccentBar: true, sheenDelay })}
+    ${glassCard(width, height, theme, mode, { glowCx: '90%', glowCy: '15%', accentColor: langColor, topAccentBar: true, topBeam: true, sheenDelay })}
     ${projectBadge(proj.card, langColor, theme, mode)}
     <text class="sg" x="24" y="42" font-size="20" font-weight="700" fill="${theme.text}">${escapeXml(title)}</text>
     <text x="24" y="63" font-size="11" font-weight="400" fill="${theme.muted}">${escapeXml(proj.name)}</text>
@@ -1679,6 +1814,7 @@ async function renderSecondaryProject(proj, theme, mode, fonts) {
     </g>
     <line x1="24" y1="78" x2="386" y2="78" stroke="${theme.border}" stroke-width="1"/>
     ${descSvg}
+    <circle class="fx-overlay proj-lang-ripple" cx="31" cy="180" r="4.5" fill="none" stroke="${langColor}" stroke-width="1.4"/>
     <circle cx="31" cy="180" r="8" fill="${langColor}" opacity="0.22"/>
     <circle cx="31" cy="180" r="4.5" fill="${langColor}"/>
     <text x="45" y="184" font-size="12" font-weight="700" fill="${theme.text}">${escapeXml(proj.language)}</text>
@@ -1693,18 +1829,40 @@ async function renderSecondaryProject(proj, theme, mode, fonts) {
 function dockIconMarkup(label) {
   switch (label) {
     case 'Website':
-      return `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>`;
+      // Globe tối giản kiểu Lucide, 1 độ dày nét đều, bỏ chấm rời và nền đục
+      return `
+        <g transform="translate(28.20, 26.20) scale(0.90)" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.4"/>
+          <ellipse cx="12" cy="12" rx="4.1" ry="9.4"/>
+          <path d="M2.6 12 H21.4"/>
+        </g>
+      `;
     case 'GitHub':
-      return `<path d="M9 19c-4 1.2-4-2-6-2m12 4v-3.5a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.1 5.6 2.4 5.6 2.4a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4.2 9c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/>`;
-    case 'Biopage':
-      return `<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h6M8 17h4"/>`;
+      // Octocat trắng thuần, bỏ bóng đen lệch 1.2px
+      return `
+        <g transform="translate(28.44, 26.44) scale(0.88)">
+          <path d="${escapeXml(simpleIcons.siGithub.path)}" fill="#FFFFFF"/>
+        </g>
+      `;
+    case 'Discord':
+      // Clyde trắng thuần, bỏ bóng đen lệch 1.2px
+      return `
+        <g transform="translate(28.20, 26.20) scale(0.90)">
+          <path d="${escapeXml(simpleIcons.siDiscord.path)}" fill="#FFFFFF"/>
+        </g>
+      `;
     default:
-      return `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>`;
+      // Phong bì bo góc đặc tách khe V (không dùng siGmail M, không cần <mask>)
+      return `
+        <g transform="translate(28.20, 26.20) scale(0.90)" fill="#FFFFFF">
+          <path d="M2.5 6.8 Q2.5 5 4.3 5 H19.7 Q21.5 5 21.5 6.8 L12 13.0 Z"/>
+          <path d="M2.5 8.9 L11.2 14.7 Q12 15.2 12.8 14.7 L21.5 8.9 V17.2 Q21.5 19 19.7 19 H4.3 Q2.5 19 2.5 17.2 Z"/>
+        </g>
+      `;
   }
 }
 
 function shortDockSub(link) {
-  if (link.label === 'Biopage') return link.sub.replace(/^biopage\.vn\//, '');
   if (link.label === 'Email') return link.sub.replace(/@gmail\.com$/, '');
   return link.sub;
 }
@@ -1714,46 +1872,118 @@ async function renderDockButton(link, index, theme, mode, fonts) {
   const height = 78;
   const isDark = mode === 'dark';
   const accent = isDark ? theme.squares[4] : theme.squares[3];
-  const dockAccent = DOCK_ACCENTS[link.label] || { from: '#0D9488', to: '#06B6D4' };
+  const dockAccent = DOCK_ACCENTS[link.label] || { from: '#0E7490', to: '#06B6D4', cardGlow: '#0D9488' };
   const sub = shortDockSub(link);
-  const dotDelay = (index * 0.35).toFixed(2);
-  const sheenDelay = (index * 0.9).toFixed(1);
+  const sheenDelay = (index * 0.55).toFixed(2);
+  const iconSheenDelay = (index * 0.55 + 0.12).toFixed(2);
+  const glowDelay = (index * 0.55).toFixed(2);
+  const haloDelay = (index * 0.55).toFixed(2);
 
   const extraCss = `
-    ${sheenCss(width, 10, 'dock-sheen')}
-    @keyframes dockPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+    ${sheenCss(width, 7, 'dock-sheen')}
+    @keyframes iconGlowPulse {
+      0%, 100% { opacity: 0.16; }
+      50% { opacity: 0.42; }
     }
-    .dock-dot { animation: dockPulse 3.2s ease-in-out infinite; }
+    @keyframes iconSheen {
+      0%, 6% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
+      14% { opacity: 0.72; }
+      30% { opacity: 0.58; }
+      40%, 100% { transform: translateX(92px) skewX(-22deg); opacity: 0; }
+    }
+    @keyframes arrowHalo {
+      0% { transform: scale(0.95); opacity: 0.58; }
+      70%, 100% { transform: scale(1.48); opacity: 0; }
+    }
+    @keyframes arrowNudge {
+      0%, 50%, 100% { transform: translate(0px, 0px); opacity: 0; }
+      65% { opacity: 0.55; }
+      85% { transform: translate(2.2px, -2.2px); opacity: 0; }
+    }
+    @keyframes dockEdgeBeam {
+      0%, 6% { transform: translateX(0px); opacity: 0; }
+      14% { opacity: 0.95; }
+      34% { opacity: 0.88; }
+      44%, 100% { transform: translateX(300px); opacity: 0; }
+    }
+    .icon-glow-pulse { animation: iconGlowPulse 4.4s ease-in-out infinite; }
+    .icon-sheen { animation: iconSheen 7s ease-in-out infinite; }
+    .arrow-halo { transform-origin: 228px 37px; animation: arrowHalo 3.2s ease-out infinite; }
+    .arrow-nudge { animation: arrowNudge 3.2s ease-out infinite; }
+    .dock-edge-beam { animation: dockEdgeBeam 5.5s ease-in-out infinite; }
   `;
 
+  const squircleShadow = isDark
+    ? `
+      <rect x="16.5" y="18.5" width="45" height="44" rx="13.5" fill="#000000" opacity="0.38"/>
+      <rect x="17" y="16.5" width="44" height="44" rx="13" fill="${dockAccent.from}" opacity="0.28"/>
+    `
+    : `
+      <rect x="16.5" y="18.5" width="45" height="44" rx="13.5" fill="${dockAccent.from}" opacity="0.14"/>
+      <rect x="17" y="16.5" width="44" height="44" rx="13" fill="${dockAccent.from}" opacity="0.18"/>
+    `;
+
   const body = `
-    ${glassCard(width, height, theme, mode, { radius: 22, glowCx: '20%', glowCy: '20%', accentColor: dockAccent.from, sheenDelay: `${sheenDelay}s`, sheenClass: 'dock-sheen' })}
+    ${glassCard(width, height, theme, mode, {
+      radius: 22,
+      glowCx: '18%',
+      glowCy: '25%',
+      accentColor: dockAccent.cardGlow,
+      secondaryColor: '#06B6D4',
+      sheenDelay: `${sheenDelay}s`,
+      sheenClass: 'dock-sheen',
+    })}
     <defs>
       <linearGradient id="dockIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="${dockAccent.from}"/>
         <stop offset="100%" stop-color="${dockAccent.to}"/>
       </linearGradient>
-      <clipPath id="dockIconClip"><rect x="14" y="13" width="46" height="46" rx="14"/></clipPath>
+      <clipPath id="dockIconClip"><rect x="17" y="15" width="44" height="44" rx="13"/></clipPath>
       <linearGradient id="dockIconHi" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36"/>
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
       </linearGradient>
+      <linearGradient id="dockIconSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="dockActionGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="${isDark ? '#163C3E' : '#FFFFFF'}"/>
+        <stop offset="100%" stop-color="${isDark ? '#0B2022' : '#E4F5F3'}"/>
+      </linearGradient>
+      <linearGradient id="dockEdgeBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="${dockAccent.to}" stop-opacity="0"/>
+        <stop offset="50%" stop-color="${isDark ? '#CCFBF1' : dockAccent.to}" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="${dockAccent.to}" stop-opacity="0"/>
+      </linearGradient>
     </defs>
-    <rect x="14" y="16" width="46" height="46" rx="14" fill="${dockAccent.from}" opacity="${isDark ? '0.45' : '0.24'}"/>
+    <g clip-path="url(#cardClip)">
+      <rect class="fx-overlay dock-edge-beam" style="animation-delay:${sheenDelay}s" x="-44" y="3" width="76" height="2.2" rx="1.1" fill="url(#dockEdgeBeamGrad)"/>
+    </g>
+    <rect class="fx-overlay icon-glow-pulse" style="animation-delay:${glowDelay}s" x="14" y="14" width="50" height="48" rx="15" fill="${dockAccent.from}" opacity="0.30"/>
+    ${squircleShadow}
     <g clip-path="url(#dockIconClip)">
-      <rect x="14" y="13" width="46" height="46" fill="url(#dockIconGrad)"/>
-      <path d="M14 13 H60 V33 Q37 39 14 33 Z" fill="url(#dockIconHi)"/>
+      <rect x="17" y="15" width="44" height="44" fill="url(#dockIconGrad)"/>
+      <path d="M17 15 H61 V33 Q39 39.5 17 33 Z" fill="url(#dockIconHi)"/>
+      <rect class="fx-overlay icon-sheen" style="animation-delay:${iconSheenDelay}s" x="-10" y="5" width="20" height="64" fill="url(#dockIconSheenGrad)"/>
     </g>
-    <rect x="14.5" y="13.5" width="45" height="45" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="${isDark ? '0.24' : '0.55'}" stroke-width="1"/>
-    <g transform="translate(25, 24)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      ${dockIconMarkup(link.label)}
+    <rect x="17.5" y="15.5" width="43" height="43" rx="12.5" fill="none" stroke="#FFFFFF" stroke-opacity="${isDark ? '0.26' : '0.45'}" stroke-width="1"/>
+    <path d="M17.7 46.5 A12.3 12.3 0 0 0 30 58.3 H48 A12.3 12.3 0 0 0 60.3 46.5" fill="none" stroke="#000000" stroke-opacity="${isDark ? '0.26' : '0.10'}" stroke-width="1" stroke-linecap="round"/>
+    ${dockIconMarkup(link.label)}
+    <text class="sg" x="74" y="33.5" font-size="15.5" font-weight="700" fill="${theme.text}">${escapeXml(link.label)}</text>
+    <text x="74" y="51.5" font-size="11" font-weight="400" fill="${theme.muted}">${escapeXml(sub)}</text>
+    <circle class="fx-overlay arrow-halo" style="animation-delay:${haloDelay}s" cx="228" cy="37" r="14" fill="none" stroke="${accent}" stroke-width="1.5"/>
+    <circle cx="228" cy="37" r="14" fill="url(#dockActionGrad)" stroke="${theme.border}" stroke-width="1"/>
+    <path d="M215.6 34 A12.8 12.8 0 0 1 240.4 34" fill="none" stroke="#FFFFFF" stroke-opacity="${isDark ? '0.22' : '0.88'}" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(221, 30)">
+      <g fill="none" stroke="${accent}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 9.5 L9.5 4.5 M5.5 4.5 H9.5 V8.5"/>
+      </g>
+      <g class="fx-overlay arrow-nudge" style="animation-delay:${haloDelay}s" fill="none" stroke="${accent}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 9.5 L9.5 4.5 M5.5 4.5 H9.5 V8.5"/>
+      </g>
     </g>
-    <text class="sg" x="72" y="34" font-size="15.5" font-weight="700" fill="${theme.text}">${escapeXml(link.label)}</text>
-    <text x="72" y="53" font-size="11" font-weight="400" fill="${theme.muted}">${escapeXml(sub)}</text>
-    <circle cx="236" cy="24" r="5" fill="${accent}" opacity="0.22"/>
-    <circle class="dock-dot" style="animation-delay:${dotDelay}s" cx="236" cy="24" r="2.6" fill="${accent}"/>
   `;
 
   return wrapSvg({
@@ -1802,13 +2032,13 @@ async function renderDockSignoff(config, theme, mode, fonts) {
     ${glassCard(width, height, theme, mode, { radius: 14, glowCx: '50%', glowCy: '50%' })}
     <defs>
       <linearGradient id="signoffBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="${accent}" stop-opacity="0"/>
-        <stop offset="50%" stop-color="${isDark ? '#A7F3D0' : '#FFFFFF'}" stop-opacity="${isDark ? '0.85' : '0.95'}"/>
-        <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+        <stop offset="0%" stop-color="${isDark ? accent : '#0D9488'}" stop-opacity="0"/>
+        <stop offset="50%" stop-color="${isDark ? '#A7F3D0' : '#06B6D4'}" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="${isDark ? accent : '#0D9488'}" stop-opacity="0"/>
       </linearGradient>
     </defs>
     <g clip-path="url(#cardClip)">
-      <rect class="fx-overlay signoff-beam" x="-140" y="2.5" width="160" height="2" rx="1" fill="url(#signoffBeamGrad)"/>
+      <rect class="fx-overlay signoff-beam" x="-140" y="2.5" width="180" height="2.4" rx="1.2" fill="url(#signoffBeamGrad)"/>
     </g>
     <text x="24" y="27" font-size="11" font-weight="700" fill="${theme.text}">${escapeXml(leftText)}</text>
     <text x="640" y="27" text-anchor="middle" font-size="11" font-weight="400" fill="${theme.muted}">${escapeXml(midText)}</text>

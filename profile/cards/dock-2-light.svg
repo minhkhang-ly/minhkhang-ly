@@ -50,20 +50,45 @@
     
     
     @keyframes dock-sheenAnim {
-      0%, 8% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
-      14% { opacity: 0.30; }
-      28% { opacity: 0.28; }
-      35%, 100% { transform: translateX(520px) skewX(-22deg); opacity: 0; }
+      0%, 4% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
+      12% { opacity: 0.72; }
+      34% { opacity: 0.62; }
+      44%, 100% { transform: translateX(540px) skewX(-22deg); opacity: 0; }
     }
     .dock-sheen {
-      animation: dock-sheenAnim 10s ease-in-out infinite;
+      animation: dock-sheenAnim 7s ease-in-out infinite;
     }
   
-    @keyframes dockPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+    @keyframes iconGlowPulse {
+      0%, 100% { opacity: 0.16; }
+      50% { opacity: 0.42; }
     }
-    .dock-dot { animation: dockPulse 3.2s ease-in-out infinite; }
+    @keyframes iconSheen {
+      0%, 6% { transform: translateX(0px) skewX(-22deg); opacity: 0; }
+      14% { opacity: 0.72; }
+      30% { opacity: 0.58; }
+      40%, 100% { transform: translateX(92px) skewX(-22deg); opacity: 0; }
+    }
+    @keyframes arrowHalo {
+      0% { transform: scale(0.95); opacity: 0.58; }
+      70%, 100% { transform: scale(1.48); opacity: 0; }
+    }
+    @keyframes arrowNudge {
+      0%, 50%, 100% { transform: translate(0px, 0px); opacity: 0; }
+      65% { opacity: 0.55; }
+      85% { transform: translate(2.2px, -2.2px); opacity: 0; }
+    }
+    @keyframes dockEdgeBeam {
+      0%, 6% { transform: translateX(0px); opacity: 0; }
+      14% { opacity: 0.95; }
+      34% { opacity: 0.88; }
+      44%, 100% { transform: translateX(300px); opacity: 0; }
+    }
+    .icon-glow-pulse { animation: iconGlowPulse 4.4s ease-in-out infinite; }
+    .icon-sheen { animation: iconSheen 7s ease-in-out infinite; }
+    .arrow-halo { transform-origin: 228px 37px; animation: arrowHalo 3.2s ease-out infinite; }
+    .arrow-nudge { animation: arrowNudge 3.2s ease-out infinite; }
+    .dock-edge-beam { animation: dockEdgeBeam 5.5s ease-in-out infinite; }
   
   </style>
   
@@ -71,9 +96,9 @@
     <defs>
       <clipPath id="cardClip"><rect x="6" y="3" width="248" height="68" rx="22"/></clipPath>
       <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#EFF8F7"/><stop offset="100%" stop-color="#DCEEEB"/></linearGradient>
-      <radialGradient id="ambientGlow" cx="20%" cy="20%" r="62%">
-        <stop offset="0%" stop-color="#1E293B" stop-opacity="0.18"/>
-        <stop offset="100%" stop-color="#1E293B" stop-opacity="0"/>
+      <radialGradient id="ambientGlow" cx="18%" cy="25%" r="62%">
+        <stop offset="0%" stop-color="#0F766E" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
       </radialGradient>
       <radialGradient id="secondaryGlow" cx="88%" cy="88%" r="58%">
         <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.09"/>
@@ -85,7 +110,9 @@
       </linearGradient>
       <linearGradient id="cardSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+        <stop offset="32%" stop-color="#0D9488" stop-opacity="0.12"/>
+        <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.20"/>
+        <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.52"/>
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
       <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -101,11 +128,12 @@
         <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
       <linearGradient id="topAccentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#1E293B" stop-opacity="0"/>
-        <stop offset="25%" stop-color="#1E293B" stop-opacity="0.92"/>
-        <stop offset="75%" stop-color="#1E293B" stop-opacity="0.92"/>
-        <stop offset="100%" stop-color="#1E293B" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#0F766E" stop-opacity="0"/>
+        <stop offset="25%" stop-color="#0F766E" stop-opacity="0.92"/>
+        <stop offset="75%" stop-color="#0F766E" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
       </linearGradient>
+      
       <linearGradient id="tileGlass" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/><stop offset="100%" stop-color="#EBF6F5" stop-opacity="0.86"/></linearGradient>
     </defs>
     
@@ -119,7 +147,8 @@
       <rect x="6" y="3" width="248" height="68" fill="url(#secondaryGlow)"/>
       <rect x="6" y="3" width="248" height="68" fill="url(#dotGrid)"/>
       <path d="M 6 3 L 254 3 L 254 19.3 Q 130.0 38.4, 6 19.3 Z" fill="url(#domeSheen)"/>
-      <rect class="fx-overlay dock-sheen" style="animation-delay:0.9s" x="-164" y="-27" width="110" height="128" fill="url(#cardSheenGrad)"/>
+      <rect class="fx-overlay dock-sheen" style="animation-delay:0.55s" x="-164" y="-27" width="110" height="128" fill="url(#cardSheenGrad)"/>
+      
       
     </g>
     <rect x="7.5" y="4.5" width="245" height="65" rx="20.5" fill="none" stroke="url(#innerRimStroke)" stroke-width="1"/>
@@ -127,27 +156,61 @@
   
     <defs>
       <linearGradient id="dockIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#1E293B"/>
-        <stop offset="100%" stop-color="#0F766E"/>
+        <stop offset="0%" stop-color="#18181B"/>
+        <stop offset="100%" stop-color="#334155"/>
       </linearGradient>
-      <clipPath id="dockIconClip"><rect x="14" y="13" width="46" height="46" rx="14"/></clipPath>
+      <clipPath id="dockIconClip"><rect x="17" y="15" width="44" height="44" rx="13"/></clipPath>
       <linearGradient id="dockIconHi" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36"/>
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
       </linearGradient>
+      <linearGradient id="dockIconSheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="dockActionGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#E4F5F3"/>
+      </linearGradient>
+      <linearGradient id="dockEdgeBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#334155" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#334155" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#334155" stop-opacity="0"/>
+      </linearGradient>
     </defs>
-    <rect x="14" y="16" width="46" height="46" rx="14" fill="#1E293B" opacity="0.24"/>
+    <g clip-path="url(#cardClip)">
+      <rect class="fx-overlay dock-edge-beam" style="animation-delay:0.55s" x="-44" y="3" width="76" height="2.2" rx="1.1" fill="url(#dockEdgeBeamGrad)"/>
+    </g>
+    <rect class="fx-overlay icon-glow-pulse" style="animation-delay:0.55s" x="14" y="14" width="50" height="48" rx="15" fill="#18181B" opacity="0.30"/>
+    
+      <rect x="16.5" y="18.5" width="45" height="44" rx="13.5" fill="#18181B" opacity="0.14"/>
+      <rect x="17" y="16.5" width="44" height="44" rx="13" fill="#18181B" opacity="0.18"/>
+    
     <g clip-path="url(#dockIconClip)">
-      <rect x="14" y="13" width="46" height="46" fill="url(#dockIconGrad)"/>
-      <path d="M14 13 H60 V33 Q37 39 14 33 Z" fill="url(#dockIconHi)"/>
+      <rect x="17" y="15" width="44" height="44" fill="url(#dockIconGrad)"/>
+      <path d="M17 15 H61 V33 Q39 39.5 17 33 Z" fill="url(#dockIconHi)"/>
+      <rect class="fx-overlay icon-sheen" style="animation-delay:0.67s" x="-10" y="5" width="20" height="64" fill="url(#dockIconSheenGrad)"/>
     </g>
-    <rect x="14.5" y="13.5" width="45" height="45" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1"/>
-    <g transform="translate(25, 24)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 19c-4 1.2-4-2-6-2m12 4v-3.5a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6.2 0C6.6 2.1 5.6 2.4 5.6 2.4a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4.2 9c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/>
+    <rect x="17.5" y="15.5" width="43" height="43" rx="12.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+    <path d="M17.7 46.5 A12.3 12.3 0 0 0 30 58.3 H48 A12.3 12.3 0 0 0 60.3 46.5" fill="none" stroke="#000000" stroke-opacity="0.10" stroke-width="1" stroke-linecap="round"/>
+    
+        <g transform="translate(28.44, 26.44) scale(0.88)">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="#FFFFFF"/>
+        </g>
+      
+    <text class="sg" x="74" y="33.5" font-size="15.5" font-weight="700" fill="#0B2A2B">GitHub</text>
+    <text x="74" y="51.5" font-size="11" font-weight="400" fill="#486B6B">@minhkhang-ly</text>
+    <circle class="fx-overlay arrow-halo" style="animation-delay:0.55s" cx="228" cy="37" r="14" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+    <circle cx="228" cy="37" r="14" fill="url(#dockActionGrad)" stroke="#C6E0DE" stroke-width="1"/>
+    <path d="M215.6 34 A12.8 12.8 0 0 1 240.4 34" fill="none" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1" stroke-linecap="round"/>
+    <g transform="translate(221, 30)">
+      <g fill="none" stroke="#0F766E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 9.5 L9.5 4.5 M5.5 4.5 H9.5 V8.5"/>
+      </g>
+      <g class="fx-overlay arrow-nudge" style="animation-delay:0.55s" fill="none" stroke="#0F766E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 9.5 L9.5 4.5 M5.5 4.5 H9.5 V8.5"/>
+      </g>
     </g>
-    <text class="sg" x="72" y="34" font-size="15.5" font-weight="700" fill="#0B2A2B">GitHub</text>
-    <text x="72" y="53" font-size="11" font-weight="400" fill="#486B6B">@minhkhang-ly</text>
-    <circle cx="236" cy="24" r="5" fill="#0F766E" opacity="0.22"/>
-    <circle class="dock-dot" style="animation-delay:0.35s" cx="236" cy="24" r="2.6" fill="#0F766E"/>
   
 </svg>
