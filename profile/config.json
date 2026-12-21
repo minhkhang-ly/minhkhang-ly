@@ -11,10 +11,10 @@
   "avatar": {
     "path": "profile/avatar.jpg",
     "crop": {
-      "left": 260,
-      "top": 660,
-      "width": 720,
-      "height": 720
+      "left": 0,
+      "top": 520,
+      "width": 1180,
+      "height": 1180
     },
     "backgroundThreshold": 0.14,
     "backgroundTolerance": 0.18
