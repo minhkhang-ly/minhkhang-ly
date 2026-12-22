@@ -182,33 +182,33 @@
     <circle cx="122" cy="176" r="68" fill="none" stroke="#102829" stroke-width="20" opacity="0.45"/>
     
         <circle cx="122" cy="176" r="68" fill="none" stroke="#5EEAD4" stroke-width="20"
-          stroke-dasharray="83.34 427.26"
+          stroke-dasharray="83.01 427.26"
           stroke-dashoffset="0.00"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#2DD4BF" stroke-width="20"
-          stroke-dasharray="64.07 427.26"
-          stroke-dashoffset="-86.34"
+          stroke-dasharray="63.82 427.26"
+          stroke-dashoffset="-86.01"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#14B8A6" stroke-width="20"
-          stroke-dasharray="48.61 427.26"
-          stroke-dashoffset="-153.41"
+          stroke-dasharray="48.40 427.26"
+          stroke-dashoffset="-152.83"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#0D9488" stroke-width="20"
-          stroke-dasharray="41.86 427.26"
-          stroke-dashoffset="-205.02"
+          stroke-dasharray="41.69 427.26"
+          stroke-dashoffset="-204.23"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#0F766E" stroke-width="20"
-          stroke-dasharray="40.49 427.26"
-          stroke-dashoffset="-249.88"
+          stroke-dasharray="40.32 427.26"
+          stroke-dashoffset="-248.92"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#38BDF8" stroke-width="20"
-          stroke-dasharray="130.89 427.26"
-          stroke-dashoffset="-293.37"
+          stroke-dasharray="132.01 427.26"
+          stroke-dashoffset="-292.24"
           transform="rotate(-90 122 176)"/>
       
       <circle cx="122" cy="176" r="73" fill="none" stroke="url(#donutGlassArc)" stroke-width="3.2"/>
@@ -223,7 +223,7 @@
         <circle cx="232" cy="80" r="8" fill="#5EEAD4" opacity="0.18"/>
         <circle cx="232" cy="80" r="4.8" fill="#5EEAD4"/>
         <text x="247" y="84" font-size="12.5" font-weight="700" fill="#EAF7F6">Rust</text>
-        <text x="432" y="84" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">20.2%</text>
+        <text x="432" y="84" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">20.1%</text>
         <rect x="247" y="90" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="90" width="38" height="4" rx="2" fill="#5EEAD4"/>
         <g clip-path="url(#langBarClip0)">
@@ -233,7 +233,7 @@
         <circle cx="232" cy="114" r="8" fill="#2DD4BF" opacity="0.18"/>
         <circle cx="232" cy="114" r="4.8" fill="#2DD4BF"/>
         <text x="247" y="118" font-size="12.5" font-weight="700" fill="#EAF7F6">PHP</text>
-        <text x="432" y="118" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">15.7%</text>
+        <text x="432" y="118" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">15.6%</text>
         <rect x="247" y="124" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="124" width="30" height="4" rx="2" fill="#2DD4BF"/>
         <g clip-path="url(#langBarClip1)">
@@ -243,7 +243,7 @@
         <circle cx="232" cy="148" r="8" fill="#14B8A6" opacity="0.18"/>
         <circle cx="232" cy="148" r="4.8" fill="#14B8A6"/>
         <text x="247" y="152" font-size="12.5" font-weight="700" fill="#EAF7F6">C#</text>
-        <text x="432" y="152" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">12.1%</text>
+        <text x="432" y="152" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">12.0%</text>
         <rect x="247" y="158" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="158" width="23" height="4" rx="2" fill="#14B8A6"/>
         <g clip-path="url(#langBarClip2)">
@@ -263,7 +263,7 @@
         <circle cx="232" cy="216" r="8" fill="#0F766E" opacity="0.18"/>
         <circle cx="232" cy="216" r="4.8" fill="#0F766E"/>
         <text x="247" y="220" font-size="12.5" font-weight="700" fill="#EAF7F6">Lua</text>
-        <text x="432" y="220" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">10.2%</text>
+        <text x="432" y="220" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">10.1%</text>
         <rect x="247" y="226" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="226" width="19" height="4" rx="2" fill="#0F766E"/>
         <g clip-path="url(#langBarClip4)">
@@ -273,7 +273,7 @@
         <circle cx="232" cy="250" r="8" fill="#38BDF8" opacity="0.18"/>
         <circle cx="232" cy="250" r="4.8" fill="#38BDF8"/>
         <text x="247" y="254" font-size="12.5" font-weight="700" fill="#EAF7F6">Other</text>
-        <text x="432" y="254" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">31.3%</text>
+        <text x="432" y="254" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">31.6%</text>
         <rect x="247" y="260" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="260" width="60" height="4" rx="2" fill="#38BDF8"/>
         <g clip-path="url(#langBarClip5)">
