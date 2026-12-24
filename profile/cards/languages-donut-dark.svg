@@ -173,7 +173,7 @@
         <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"/>
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
-      <clipPath id="langBarClip0"><rect x="247" y="90" width="38" height="4" rx="2"/></clipPath><clipPath id="langBarClip1"><rect x="247" y="124" width="30" height="4" rx="2"/></clipPath><clipPath id="langBarClip2"><rect x="247" y="158" width="23" height="4" rx="2"/></clipPath><clipPath id="langBarClip3"><rect x="247" y="192" width="20" height="4" rx="2"/></clipPath><clipPath id="langBarClip4"><rect x="247" y="226" width="19" height="4" rx="2"/></clipPath><clipPath id="langBarClip5"><rect x="247" y="260" width="60" height="4" rx="2"/></clipPath>
+      <clipPath id="langBarClip0"><rect x="247" y="90" width="39" height="4" rx="2"/></clipPath><clipPath id="langBarClip1"><rect x="247" y="124" width="30" height="4" rx="2"/></clipPath><clipPath id="langBarClip2"><rect x="247" y="158" width="23" height="4" rx="2"/></clipPath><clipPath id="langBarClip3"><rect x="247" y="192" width="20" height="4" rx="2"/></clipPath><clipPath id="langBarClip4"><rect x="247" y="226" width="19" height="4" rx="2"/></clipPath><clipPath id="langBarClip5"><rect x="247" y="260" width="60" height="4" rx="2"/></clipPath>
     </defs>
     <text class="sg" x="28" y="38" font-size="16" font-weight="700" fill="#EAF7F6">LANGUAGES</text>
     <text x="432" y="37" text-anchor="end" font-size="11" font-weight="700" fill="#7FAFA9">SHARE %</text>
@@ -182,33 +182,33 @@
     <circle cx="122" cy="176" r="68" fill="none" stroke="#102829" stroke-width="20" opacity="0.45"/>
     
         <circle cx="122" cy="176" r="68" fill="none" stroke="#5EEAD4" stroke-width="20"
-          stroke-dasharray="83.01 427.26"
+          stroke-dasharray="84.14 427.26"
           stroke-dashoffset="0.00"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#2DD4BF" stroke-width="20"
-          stroke-dasharray="63.82 427.26"
-          stroke-dashoffset="-86.01"
+          stroke-dasharray="63.62 427.26"
+          stroke-dashoffset="-87.14"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#14B8A6" stroke-width="20"
-          stroke-dasharray="48.40 427.26"
-          stroke-dashoffset="-152.83"
+          stroke-dasharray="48.24 427.26"
+          stroke-dashoffset="-153.76"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#0D9488" stroke-width="20"
-          stroke-dasharray="41.69 427.26"
-          stroke-dashoffset="-204.23"
+          stroke-dasharray="41.53 427.26"
+          stroke-dashoffset="-205.00"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#0F766E" stroke-width="20"
-          stroke-dasharray="40.32 427.26"
-          stroke-dashoffset="-248.92"
+          stroke-dasharray="40.20 427.26"
+          stroke-dashoffset="-249.53"
           transform="rotate(-90 122 176)"/>
       
         <circle cx="122" cy="176" r="68" fill="none" stroke="#38BDF8" stroke-width="20"
-          stroke-dasharray="132.01 427.26"
-          stroke-dashoffset="-292.24"
+          stroke-dasharray="131.53 427.26"
+          stroke-dashoffset="-292.73"
           transform="rotate(-90 122 176)"/>
       
       <circle cx="122" cy="176" r="73" fill="none" stroke="url(#donutGlassArc)" stroke-width="3.2"/>
@@ -223,9 +223,9 @@
         <circle cx="232" cy="80" r="8" fill="#5EEAD4" opacity="0.18"/>
         <circle cx="232" cy="80" r="4.8" fill="#5EEAD4"/>
         <text x="247" y="84" font-size="12.5" font-weight="700" fill="#EAF7F6">Rust</text>
-        <text x="432" y="84" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">20.1%</text>
+        <text x="432" y="84" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">20.4%</text>
         <rect x="247" y="90" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
-        <rect x="247" y="90" width="38" height="4" rx="2" fill="#5EEAD4"/>
+        <rect x="247" y="90" width="39" height="4" rx="2" fill="#5EEAD4"/>
         <g clip-path="url(#langBarClip0)">
           <rect class="fx-overlay legend-glint" style="animation-delay:0.00s" x="211" y="89" width="36" height="6" fill="url(#legendGlintGrad)"/>
         </g>
@@ -253,7 +253,7 @@
         <circle cx="232" cy="182" r="8" fill="#0D9488" opacity="0.18"/>
         <circle cx="232" cy="182" r="4.8" fill="#0D9488"/>
         <text x="247" y="186" font-size="12.5" font-weight="700" fill="#EAF7F6">TypeScript</text>
-        <text x="432" y="186" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">10.5%</text>
+        <text x="432" y="186" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">10.4%</text>
         <rect x="247" y="192" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="192" width="20" height="4" rx="2" fill="#0D9488"/>
         <g clip-path="url(#langBarClip3)">
@@ -273,7 +273,7 @@
         <circle cx="232" cy="250" r="8" fill="#38BDF8" opacity="0.18"/>
         <circle cx="232" cy="250" r="4.8" fill="#38BDF8"/>
         <text x="247" y="254" font-size="12.5" font-weight="700" fill="#EAF7F6">Other</text>
-        <text x="432" y="254" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">31.6%</text>
+        <text x="432" y="254" text-anchor="end" font-size="11.5" font-weight="700" fill="#7FAFA9">31.5%</text>
         <rect x="247" y="260" width="185" height="4" rx="2" fill="#163A3B" opacity="0.38"/>
         <rect x="247" y="260" width="60" height="4" rx="2" fill="#38BDF8"/>
         <g clip-path="url(#langBarClip5)">
